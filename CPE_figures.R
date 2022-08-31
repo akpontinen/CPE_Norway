@@ -413,7 +413,7 @@ fig2B <- ggplot(data=data_carba_long,
   theme(plot.title = element_text(size = 16, family = "Times")) +
   scale_fill_futurama(name = "Carbapenemase",
                       breaks = c("OXA48", "NDM", "KPC", "NDM_OXA48_like", "VIM", "IMI_NMC_A", "NDM_KPC", "GES", "NDM_IMP"),
-                      labels = c("OXA-48", "NDM", "KPC", "NDM and OXA-48-like", "VIM",  "IMI and NMC-A", "NDM and KPC", "GES", "NDM and IMP")) + 
+                      labels = c("OXA-48", "NDM", "KPC", "NDM + OXA-48-like", "VIM",  "IMI/ NMC-A", "NDM + KPC", "GES", "NDM + IMP")) + 
   theme_tufte() + 
  # ggtitle("Distribution of carbapenemase variants in Norway 2015-2021") + 
   xlab("Year") + 

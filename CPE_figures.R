@@ -443,7 +443,7 @@ fig3 <- ggplot(data=data_mero_long,
   geom_bar(stat = "identity") + 
   scale_fill_futurama(name = "Carbapenemase",
                       breaks = c("OXA48_group", "NDM", "KPC", "NDM_OXA48_group", "VIM", "IMI",  "NDM_KPC", "GES", "NMC", "NDM_IMP"),
-                      labels = c("OXA-48-like", "NDM", "KPC", "NDM and OXA-48-like", "VIM", "IMI", "NDM and KPC", "GES", "NMC", "NDM and IMP")) + 
+                      labels = c("OXA-48-like", "NDM", "KPC", "NDM + OXA-48-like", "VIM", "IMI", "NDM + KPC", "GES", "NMC", "NDM + IMP")) + 
   theme_tufte() + 
 #  ggtitle("Meropenem MICs related to different carbapenemases") + 
   scale_x_discrete(name = "MIC (mg/L)", 

@@ -341,7 +341,7 @@ fig1E <- ggplot(data_travel,
                                  family = "Times")) +
   # ggtitle("Annual rate of CPE isolates with known travel association") + 
   xlab("Year") + 
-  scale_y_continuous(name = "Annual rate (%)", 
+  scale_y_continuous(name = "Annual proportion (%)", 
                      limits = c(0, 85), breaks = seq(0, 85, 10)) + 
   #ylab("Annual rate (%)") + 
   theme_tufte() + 

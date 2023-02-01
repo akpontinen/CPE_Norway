@@ -1,5 +1,5 @@
 #R script for creating figures for Ljungquist et al. 2022
-#Tested using R v.4.1.3
+#Tested using R v.4.2.2
 #By Anna Kaarina Pøntinen (AKP, not ML) 08/2022
 
 

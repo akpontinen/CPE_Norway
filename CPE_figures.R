@@ -27,7 +27,9 @@ install.packages("cowplot")
 install.packages("svglite")
 install.packages("ggpubr")
 install.packages("forcats")
-#fhidata installed from R archive https://cran.r-project.org/src/contrib/Archive/fhidata/fhidata_2019.8.27.tar.gz	
+install.packages("data.table")
+install.packages("purrr")
+#fhidata installed from R archive https://cran.r-project.org/src/contrib/Archive/fhidata/fhidata_2019.8.27.tar.gz
 
 ##Add libraries
 library(ggplot2)
@@ -45,6 +47,8 @@ library(cowplot)
 library(svglite)
 library(ggpubr)
 library(forcats)
+library(data.table)
+library(purrr)
 library(fhidata)
 
 #Change path to the 'main' directory with folders 'data' and 'figures'

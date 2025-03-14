@@ -1,17 +1,18 @@
-#R script for creating figures for Ljungquist et al. 2022
-#Tested using R v.4.2.2
-#By Anna Kaarina Pøntinen (AKP, not ML) 08/2022
+#bin/R/!
+# R script for creating figures for Ljungquist et al. 2023
+# Tested using R v.4.2.2
+# By Anna K. Pøntinen (AKP, not ML) 08/2022-
 
 
-#Input in data folder: 
-##Metadata files for each figure in csv format
-##Trees for figure 4AB in newick format
+# Input in data folder: 
+## Metadata files for each figure in csv format
+## Trees for figure 4AB in newick format
 
 
-#PACKAGES
-##Install packages if needed
-install.packages("ggplot2")
-install.packages("ggthemes")
+# PACKAGES  
+##  
+install.packages("ggplot2")  
+install.packages("ggthemes")  
 if (!requireNamespace("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 BiocManager::install("ggtree")
@@ -29,9 +30,9 @@ install.packages("ggpubr")
 install.packages("forcats")
 install.packages("data.table")
 install.packages("purrr")
-#fhidata installed from R archive https://cran.r-project.org/src/contrib/Archive/fhidata/fhidata_2019.8.27.tar.gz
+# fhidata installed from R archive https://cran.r-project.org/src/contrib/Archive/fhidata/fhidata_2019.8.27.tar.gz
 
-##Add libraries
+## Libraries
 library(ggplot2)
 library(ggthemes)
 library(ggtree)
@@ -51,101 +52,101 @@ library(data.table)
 library(purrr)
 library(fhidata)
 
-#Change path to the 'main' directory with folders 'data' and 'figures'
+# Change path to the 'main' directory with folders 'data' and 'figures'
 setwd("~/Desktop/main/")
 
 
-#METADATA
-#Import metadata && add column names
-##Fig .1A. Incidence of CPE cases in Norway 2007-2021
+# METADATA
+# Import metadata && add column names
+## Fig .1A. Incidence of CPE cases in Norway 2007-2021
 data_inc <- read.csv("data/data_incidence.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_inc)[1] <- 'Year'
 data_inc$Year <- as.character(data_inc$Year)
 
-##Fig. 1B. CPE cases by age groups
+## Fig. 1B. CPE cases by age groups
 data_age <- read.csv("data/data_age_intervals.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_age)[1] <- 'Age'
 
-##Fig. 1C. Distribution of CPE isolates by sample type in Norway 2015-2021
+## Fig. 1C. Distribution of CPE isolates by sample type in Norway 2015-2021
 data_distr <- read.csv("data/data_distribution.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_distr)[1] <- 'Year'
-###Convert to long format
+### Convert to long format
 data_distr_long <- gather(data_distr, Type, Count, All_samples:Colonisation, na.rm = FALSE)
 data_distr_long$Year <- as.character(data_distr_long$Year)
 
-##Fig. 1D. Distribution of CPE in relation to health care regions in Norway
+## Fig. 1D. Distribution of CPE in relation to health care regions in Norway
 data_norway <- data.frame(
   group=c("North", "Central", "West", "South-East"),
   value=c(6, 9, 22, 63),
   percentage=c("6%","9%","22%","63%")
 )
 
-##Fig. 1E. Annual rate of CPE isolates with known travel association
+## Fig. 1E. Annual rate of CPE isolates with known travel association
 data_travel <- read.csv("data/data_travel_rate.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_travel)[1] <- 'Year'
 data_travel$Year <- as.character(data_travel$Year)
 
-##Fig .2A. Annual distribution of species
+## Fig .2A. Annual distribution of species
 data_species <- read.csv("data/data_species.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_species)[1] <- 'Year'
-###Convert to long format
+### Convert to long format
 data_species_long <- gather(data_species, Species, Count, Escherichia_coli:Kluyvera_spp, na.rm = FALSE)
 data_species_long$Year <- as.character(data_species_long$Year)
-###Convert species to factor && reorder
+### Convert species to factor && reorder
 data_species_long$Species.f <- factor(data_species_long$Species,
                                       levels = c("Citrobacter_spp", "Enterobacter_spp", "Escherichia_coli", "Klebsiella_oxytoca", "Klebsiella_michiganensis", "Klebsiella_pneumoniae", "Kluyvera_spp", "Morganella_morganii", "Proteus_mirabilis", "Providencia_stuartii",  "Serratia_marcescens"))
 data_species_long$Species.f <- fct_reorder(data_species_long$Species.f, data_species_long$Count)
 
-##Fig. 2B. Annual distribution of carbapenemase variants in Norway 2015-2021
+## Fig. 2B. Annual distribution of carbapenemase variants in Norway 2015-2021
 data_carba <- read.csv("data/data_carbapenemase.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_carba)[1] <- 'Year'
-###Convert to long format
+### Convert to long format
 data_carba_long <- gather(data_carba, Carbapenemase, Count, OXA48:NDM_IMP, na.rm = FALSE)
 data_carba_long$Year <- as.character(data_carba_long$Year)
-###Convert Carbapenemase to factor (&& reorder)
+### Convert Carbapenemase to factor (&& reorder)
 data_carba_long$Carbapenemase.f <- factor(data_carba_long$Carbapenemase,
                                       levels = c("OXA48", "NDM", "KPC", "NDM_OXA48_like", "VIM", "IMI_NMC_A", "NDM_KPC", "GES", "NDM_IMP"))
 #data_carba_long$Carbapenemase.f <- fct_reorder(data_carba_long$Carbapenemase.f, data_carba_long$Count)
 
-##Fig. 3. Meropenem MICs related to different carbapenemases
+## Fig. 3. Meropenem MICs related to different carbapenemases
 data_mero <- read.csv("data/data_meropenem.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_mero)[1] <- 'MIC'
-###Convert to long format
+### Convert to long format
 data_mero_long <- gather(data_mero, Carbapenemase, Count, NDM:NDM_IMP, na.rm = FALSE)
 data_mero_long$MIC <- as.character(data_mero_long$MIC)
-###Convert Carbapenemase to factor (&& reorder)
+### Convert Carbapenemase to factor (&& reorder)
 data_mero_long$Carbapenemase.f <- factor(data_mero_long$Carbapenemase,
                                           levels = c("OXA48_group", "NDM", "KPC", "NDM_OXA48_group", "VIM", "IMI", "NDM_KPC", "GES",  "NDM_IMP", "NMC"))
 #data_mero_long$Carbapenemase.f <- fct_reorder(data_mero_long$Carbapenemase.f, data_mero_long$Count)
 
-##Fig. 4A. E. coli phylogeny && carbapenem resistance
+## Fig. 4A. E. coli phylogeny && carbapenem resistance
 meta_e <- read.csv("data/CPE-ecoli-data.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(meta_e)[1] <- 'Strain'
-###Create data frame for carbapenem resistance
+### Create data frame for carbapenem resistance
 meta_e$carba.f <- factor(meta_e$Carbapenemase, 
                          levels = c("blaKPC-like", "blaNDM-like", "blaOXA-48-like", "blaVIM-like", "NDM- and OXA-48-like"))
 df_CPE_e <- data.frame("carba.f" = meta_e[,c("carba.f")])
 rownames(df_CPE_e) <- meta_e$Strain
-###Import phylogeny && midpoint root
+### Import phylogeny && midpoint root
 tree_e <- read.tree('data/CPE-ecoli-core-aln-RAxML.tre')
 tree_mid_e <- midpoint.root(tree_e)
  
-##Fig. 4B. K. pneumoniae phylogeny && carbapenem resistance
+## Fig. 4B. K. pneumoniae phylogeny && carbapenem resistance
 meta_k <- read.csv("data/CPE-klebsiella-data.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(meta_k)[1] <- 'Strain'
-###Create data frame for carbapenem resistance
+### Create data frame for carbapenem resistance
 meta_k$carba.f <- factor(meta_k$Carbapenemase, 
                          levels = c("blaKPC-like", "blaNDM-like", "blaOXA-48-like", "blaVIM-like", "NDM- and OXA-48-like", "NDM- and KPC-like"))
 df_CPE_k <- data.frame("carba.f" = meta_k[,c("carba.f")])
 rownames(df_CPE_k) <- meta_k$Strain
-###Import phylogeny && midpoint root
+### Import phylogeny && midpoint root
 tree_k <- read.tree('data/CPE-klebsiella-core-aln-RAxML.tre')
 tree_mid_k <- midpoint.root(tree_k)
 
 
-#FIGURES
-#Create figures && check the outcome (comment in/ switch to optional title line if needed)
-##Fig. 1A.
+# FIGURES
+#C reate figures && check the outcome (comment in/ switch to optional title line if needed)
+## Fig. 1A.
 fig1A <- ggplot(data_inc, aes(x = Year, y = Incidence, group = 1)) + 
   geom_line(colour = "darkblue", size = 2) + 
   ggtitle("A") +
@@ -172,7 +173,7 @@ fig1A <- ggplot(data_inc, aes(x = Year, y = Incidence, group = 1)) +
 fig1A
 
 
-##Fig. 1B. 
+## Fig. 1B. 
 fig1B <- ggplot(data_age) + 
   geom_col(aes(x=Age, y=Cases), color="#69b3a2", fill="#69b3a2") + 
   ggtitle("B") +
@@ -197,7 +198,7 @@ fig1B <- ggplot(data_age) +
 fig1B
 
 
-##Fig. 1C.  
+## Fig. 1C.  
 fig1C <- ggplot(data=data_distr_long, 
                aes(x = Year, y = Count, fill = Type)) + 
   geom_bar(stat = "identity", 
@@ -231,20 +232,20 @@ fig1C <- ggplot(data=data_distr_long,
 fig1C
 
 
-##Fig. 1D.
-###Check the contents of fhidata
+## Fig. 1D.
+### Check the contents of fhidata
 data(package = "fhidata") %>% 
   pluck("results") %>% 
   as_tibble() %>% 
   select(Item,Title) %>% 
   print()
 
-###Check county names
+### Check county names
 county_names <- fhidata::norway_locations_current %>% 
   distinct(county_code, county_name) %>%
   print()
 
-###County names and labels
+### County names and labels
 #1:            Østfold county01 South-East 
 #2:           Akershus county02 South-East
 #3:               Oslo county03 South-East
@@ -264,7 +265,7 @@ county_names <- fhidata::norway_locations_current %>%
 #17: Finnmark-Finnmarku county20 North
 #18:          Trøndelag county50 Central
 
-###Combine counties into health regions in fhidata::norway_map_counties
+### Combine counties into health regions in fhidata::norway_map_counties
 df_norway <- fhidata::norway_map_counties
 
 df_norway <- df_norway %>%
@@ -308,8 +309,8 @@ fig_map <- ggplot(mapping = aes(x = long, y = lat, group = group, fill = region)
                                    family = "Times"))
 fig_map
 
-##Piechart
-###Compute the position of labels
+## Piechart
+### Compute the position of labels
 data_norway <- data_norway %>% 
   arrange(desc(group)) %>%
   mutate(prop = value / sum(data_norway$value) *100) %>%
@@ -324,7 +325,7 @@ pie <- ggplot(data_norway, aes(x="", y=prop, fill=group)) +
   scale_fill_futurama()
 pie
 
-###Combine figures
+### Combine figures
 g <- ggplotGrob(pie)
 fig1D <- fig_map + 
   annotation_custom(grob = g,
@@ -336,7 +337,7 @@ fig1D <- fig_map +
 fig1D
 
 
-##Fig. 1E. 
+## Fig. 1E. 
 fig1E <- ggplot(data_travel, 
                aes(x = Year, y = rate, group = 1)) + 
   geom_line(colour = "darkblue", size = 2) + 
@@ -366,7 +367,7 @@ fig1E <- ggplot(data_travel,
 fig1E
 
 
-##Fig. 2A. 
+## Fig. 2A. 
 fig2A <- ggplot(data=data_species_long, 
                aes(x = Year, y = Count, fill = Species.f)) + 
   geom_bar(stat = "identity") + 
@@ -409,7 +410,7 @@ fig2A <- ggplot(data=data_species_long,
 fig2A
 
 
-##Fig. 2B. 
+## Fig. 2B. 
 fig2B <- ggplot(data=data_carba_long, 
                aes(x = Year, y = Count, fill = Carbapenemase.f)) + 
   geom_bar(stat = "identity") + 
@@ -441,7 +442,7 @@ fig2B <- ggplot(data=data_carba_long,
 fig2B
 
 
-##Fig. 3. 
+## Fig. 3. 
 fig3 <- ggplot(data=data_mero_long, 
                aes(x = MIC, y = Count, fill = Carbapenemase.f)) + 
   geom_bar(stat = "identity") + 
@@ -472,53 +473,53 @@ fig3 <- ggplot(data=data_mero_long,
 fig3
 
 
-#Fig. 4A. 
-##Collect nodes for largest STs (n ≥ 5)
+# Fig. 4A. 
+## Collect nodes for largest STs (n ≥ 5)
 ###ST38
 MRCA(as_tibble(tree_mid_e), 'KresCPE0060', 'KresCPE0120')
 ####325
 
-###ST167
+### ST167
 MRCA(as_tibble(tree_mid_e),"KresCPE0191","KresCPE0332")
 ####217
 
-###ST410
+### ST410
 MRCA(as_tibble(tree_mid_e),"KresCPE0158","KresCPE0364")
 ####288
 
-###ST405
+###S T405
 MRCA(as_tibble(tree_mid_e),"KresCPE0174","KresCPE0083")
 ####313
 
-###ST648
+### ST648
 MRCA(as_tibble(tree_mid_e),"KresCPE0270","KresCPE0082")
 ####377
 
-###ST156
+### ST156
 MRCA(as_tibble(tree_mid_e),"KresCPE0181","KresCPE0056")
 ####272
 
-###ST69
+### ST69
 MRCA(as_tibble(tree_mid_e),"KresCPE0245","KresCPE0382")
 ####370
 
-###ST131
+### ST131
 MRCA(as_tibble(tree_mid_e),"KresCPE0373","KresCPE0152")
 ####198
 
-###ST940
+### ST940
 MRCA(as_tibble(tree_mid_e),"KresCPE0201","KresCPE0283")
 ####261
 
-###ST361
+### ST361
 MRCA(as_tibble(tree_mid_e),"KresCPE0142","KresCPE0256")
 ####250
 
-###ST46
+### ST46
 MRCA(as_tibble(tree_mid_e),"KresCPE0212","KresCPE0225")
 ####254
 
-##Highlight && label major STs 
+## Highlight && label major STs 
 hilight_e <- ggtree(tree_mid_e, layout = 'circular') +
   geom_hilight(node=300, fill="blue", alpha=0.5) +
   geom_hilight(node=203, fill="blue", alpha=0.5) +

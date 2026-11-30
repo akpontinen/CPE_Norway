@@ -58,7 +58,7 @@ setwd("~/Desktop/main/")
 
 # METADATA
 # Import metadata && add column names
-## Fig .1A. Incidence of CPE cases in Norway 2007-2021
+## Fig. 1A. Incidence of CPE cases in Norway 2007-2021
 data_inc <- read.csv("data/data_incidence.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_inc)[1] <- 'Year'
 data_inc$Year <- as.character(data_inc$Year)
@@ -86,7 +86,7 @@ data_travel <- read.csv("data/data_travel_rate.csv", header = T, stringsAsFactor
 colnames(data_travel)[1] <- 'Year'
 data_travel$Year <- as.character(data_travel$Year)
 
-## Fig .2A. Annual distribution of species
+## Fig. 2A. Annual distribution of species
 data_species <- read.csv("data/data_species.csv", header = T, stringsAsFactors = F, sep = ",", row.names = NULL)
 colnames(data_species)[1] <- 'Year'
 ### Convert to long format
@@ -145,7 +145,7 @@ tree_mid_k <- midpoint.root(tree_k)
 
 
 # FIGURES
-#C reate figures && check the outcome (comment in/ switch to optional title line if needed)
+# Create figures && check the outcome (comment in optional title line if needed)
 ## Fig. 1A.
 fig1A <- ggplot(data_inc, aes(x = Year, y = Incidence, group = 1)) + 
   geom_line(colour = "darkblue", size = 2) + 
@@ -475,7 +475,7 @@ fig3
 
 # Fig. 4A. 
 ## Collect nodes for largest STs (n ≥ 5)
-###ST38
+### ST38
 MRCA(as_tibble(tree_mid_e), 'KresCPE0060', 'KresCPE0120')
 ####325
 
@@ -487,7 +487,7 @@ MRCA(as_tibble(tree_mid_e),"KresCPE0191","KresCPE0332")
 MRCA(as_tibble(tree_mid_e),"KresCPE0158","KresCPE0364")
 ####288
 
-###S T405
+### ST405
 MRCA(as_tibble(tree_mid_e),"KresCPE0174","KresCPE0083")
 ####313
 
@@ -555,7 +555,7 @@ hilight_e <- ggtree(tree_mid_e, layout = 'circular') +
   geom_cladelabel(node=241, label="ST46", 
                   color='black', fontsize=3.5,  offset.text=0.014, family='Times')
 
-##Add heatmap with CPE classes
+## Add heatmap with CPE classes
 fig4A <-  gheatmap(hilight_e, df_CPE_e,                               
                       width = 0.1, colnames = FALSE, offset = 0.015) +
   scale_fill_manual(name = "Carbapenem \nresistance",                       
@@ -582,44 +582,44 @@ fig4A
 
 
 #Fig. 4B. 
-##Collect nodes for largest STs (n ≥ 5)
-###ST147
+## Collect nodes for largest STs (n ≥ 5)
+### ST147
 MRCA(as_tibble(tree_mid_k), "KresCPE0189","KresCPE0215")
 ####222
 
-###ST392
+### ST392
 MRCA(as_tibble(tree_mid_k),"KresCPE0322","KresCPE0126")
 ####243
 
-###ST101
+### ST101
 MRCA(as_tibble(tree_mid_k),"KresCPE0385","KresCPE0237")
 ####176
 
-###ST231
+### ST231
 MRCA(as_tibble(tree_mid_k),"KresCPE0090","KresCPE0085")
 ####184
 
-###ST22
+### ST22
 MRCA(as_tibble(tree_mid_k),"KresCPE0355","KresCPE0336")
 ####277
 
-###ST16
+### ST16
 MRCA(as_tibble(tree_mid_k),"KresCPE0008","KresCPE0077")
 ####285
 
-###ST15
+### ST15
 MRCA(as_tibble(tree_mid_k),"KresCPE0108","KresCPE0054")
 ####160
 
-###ST11
+### ST11
 MRCA(as_tibble(tree_mid_k),"KresCPE0255","KresCPE0023")
 ####217
 
-###ST14
+### ST14
 MRCA(as_tibble(tree_mid_k),"KresCPE0002","KresCPE0139")
 ####168
 
-##Highlight && label major STs (n ≥ 5) 
+## Highlight && label major STs (n ≥ 5) 
 hilight_k <- ggtree(tree_mid_k, layout = 'circular') +
   geom_hilight(node=222, fill="blue", alpha=0.5) +
   geom_hilight(node=243, fill="blue", alpha=0.5) +
@@ -649,7 +649,7 @@ hilight_k <- ggtree(tree_mid_k, layout = 'circular') +
   geom_cladelabel(node=168, label="ST14", 
                   color='black', fontsize=3.5,  offset.text=0.0015, family="Times")
 
-##Add heatmap with CPE classes
+## Add heatmap with CPE classes
 fig4B <-  gheatmap(hilight_k, df_CPE_k,                               
                       width = 0.1, colnames = FALSE, offset = 0.003) +                               
   scale_fill_manual(name = "Carbapenem \nresistance",                       
@@ -673,7 +673,7 @@ fig4B <-  gheatmap(hilight_k, df_CPE_k,
   #+ theme(plot.margin = unit(c(1,1,1,1), "cm"))
 fig4B
 
-##Create figure for legend
+## Create figure for legend
 fig4B_for_leg <-  gheatmap(hilight_k, df_CPE_k,                               
                    width = 0.1, colnames = FALSE, offset = 0.002) +                               
   scale_fill_manual(name = "Carbapenem \nresistance",                       
@@ -695,38 +695,38 @@ fig4B_for_leg <-  gheatmap(hilight_k, df_CPE_k,
   theme(text = element_text(family = 'Times'))
 #+ theme(plot.margin = unit(c(1,1,1,1), "cm"))
 
-##Separate fig4 legend
+## Separate fig4 legend
 legend <- get_legend(fig4B_for_leg)
 fig4_legend <- as.ggplot(legend) +
   theme(plot.margin = unit(c(1,1,1,1), "cm"))
 
 
-#MULTIPANEL FIGURES
-##Fig. 1AE.
+# MULTIPANEL FIGURES
+## Fig. 1AE.
 fig1_AE <- grid.arrange(fig1A, fig1B, fig1C, fig1D, fig1E, ncol = 3,
                         layout_matrix = cbind(c(1,4), c(2,4), c(3,5)))
 fig1_AE
 
-##Fig. 2AB.
+## Fig. 2AB.
 fig2_AB <- grid.arrange(fig2A, fig2B, ncol = 2)
 fig2_AB
 
-##Fig. 4AB.
+## Fig. 4AB.
 fig4_AB <- grid.arrange(fig4A, fig4B, fig4_legend,
                         layout_matrix = matrix(c(1,1,2,2,3), ncol = 5))
 fig4_AB
 
 
-#OUTPUT
-#Save figures as svg
-##Fig. 1AD.
+# OUTPUT
+# Save figures as svg
+## Fig. 1AD.
 ggsave(plot = fig1_AE, file = "figures/Fig1_AE.svg", device = svg, width = 15, height = 10, bg = "white")
 
-##Fig. 2AB.
+## Fig. 2AB.
 ggsave(plot = fig2_AB, file = "figures/Fig2_AB.svg", device = svg, width = 14, height = 7, bg = "white")
 
-##Fig. 3.
+## Fig. 3.
 ggsave(plot = fig3, file = "figures/Fig3.svg", device = svg, width = 8, height = 8, bg = "white")
 
-##Fig. 4AB.
+## Fig. 4AB.
 ggsave(plot = fig4_AB, file = "figures/Fig4_AB.svg", device = svg, width = 14, height = 7, bg = "white")

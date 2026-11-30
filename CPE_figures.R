@@ -1,4 +1,3 @@
-#bin/R/!
 # R script for creating figures for Ljungquist et al. 2023
 # Tested using R v.4.2.2
 # By Anna K. Pøntinen (AKP, not ML) 08/2022-
